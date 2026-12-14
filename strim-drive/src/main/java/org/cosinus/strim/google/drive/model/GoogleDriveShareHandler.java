@@ -63,9 +63,10 @@ public class GoogleDriveShareHandler extends JsonFileConverter<GoogleDriveShare>
         return name + "/" + SHARED_LINK;
     }
 
-    public void saveGoogleDriveShare(final GoogleDriveShare googleDriveShare) {
+    public GoogleDriveShare saveGoogleDriveShare(final GoogleDriveShare googleDriveShare) {
         try {
             super.saveModel(googleDriveShare.name(), googleDriveShare);
+            return googleDriveShare;
         } catch (IOException e) {
             throw new StrimException("Failed to save Google Drive share: " + googleDriveShare.name(), e);
         }
@@ -77,6 +78,19 @@ public class GoogleDriveShareHandler extends JsonFileConverter<GoogleDriveShare>
         } catch (IOException e) {
             throw new StrimException("Failed to delete Google Drive share: " + googleDriveShare.name(), e);
         }
+    }
+
+    /**
+     * Delete all the shares opened by a google drive user.
+     *
+     * @param userId the google account id of the user
+     * @return the number of deleted shares
+     */
+    public long deleteGoogleDriveShares(final String userId) {
+        return getGoogleDriveShares()
+            .filter(googleDriveShare -> userId.equals(googleDriveShare.userId()))
+            .filter(this::deleteGoogleDriveShare)
+            .count();
     }
 
     @Override

@@ -25,6 +25,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 
 import java.nio.file.Paths;
 import java.util.List;
+import java.util.Objects;
 
 import static java.util.Arrays.asList;
 import static org.cosinus.swing.image.icon.IconProvider.ICON_GOOGLE;
@@ -74,7 +75,39 @@ public class GoogleDriveUserStreamer extends GoogleDriveParentStreamer {
         }
     }
 
+    /**
+     * Delete this google drive user locally, together with its stored google credentials.
+     * Nothing is deleted from the remote google drive.
+     *
+     * @param moveToTrash not used
+     * @return true if the user was deleted
+     */
+    @Override
+    public boolean deleteFile(boolean moveToTrash) {
+        if (moveToTrash) {
+            throw new UnsupportedOperationException("Moving a google drive user to trash is not supported");
+        }
+        boolean deleted = parent.deleteGoogleDriveUser(userId);
+        if (deleted) {
+            googleDriveConnectionPool.clear(userId);
+        }
+        return deleted;
+    }
+
     public File findFileById(String fileId) {
         return getFromRemote(connection -> connection.findFilesById(fileId));
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (!(o instanceof GoogleDriveUserStreamer that)) {
+            return false;
+        }
+        return Objects.equals(userId, that.userId);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(super.hashCode(), userId);
     }
 }
