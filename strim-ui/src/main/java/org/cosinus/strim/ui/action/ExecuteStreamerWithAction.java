@@ -102,7 +102,7 @@ public class ExecuteStreamerWithAction implements SwingAction {
                 if (executeStreamerModel.isSetAsDefault()) {
                     fileSystem.setDefaultApplicationToExecuteFile(application.getId(), file);
                 }
-                processExecutor.execute(application.isRunInTerminal(), false,
+                processExecutor.executeFileWithCommand(application.isRunInTerminal(),
                     application.getCommandToExecuteFile(file));
             });
     }
