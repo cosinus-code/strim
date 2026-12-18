@@ -235,6 +235,18 @@ public class StravaUserStreamer implements ParentStreamer<StravaStreamer<?>> {
             .collect(joining(", "));
     }
 
+    /**
+     * Save the strava user by requesting its athlete profile:
+     * for a new user, this triggers the strava authorization,
+     * and the authorized client is stored under the user name.
+     */
+    @Override
+    public void save() {
+        if (getAthleteProfile() == null) {
+            throw new StrimException("Failed to authorize the strava user: " + userName);
+        }
+    }
+
     @Override
     public void reset() {
         stravaClientInvoker.reset(userName);
