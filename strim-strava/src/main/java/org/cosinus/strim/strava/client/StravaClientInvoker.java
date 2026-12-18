@@ -20,18 +20,11 @@ package org.cosinus.strim.strava.client;
 import org.cosinus.strim.strava.StravaComponent;
 import org.cosinus.swing.cloud.client.ClientInvoker;
 
-import java.util.function.Function;
-
 @StravaComponent
 public class StravaClientInvoker extends ClientInvoker<StravaCacheClient> {
 
     public StravaClientInvoker(final StravaCacheClient stravaClient) {
         super(stravaClient);
-    }
-
-    @Override
-    public <T> T invoke(String userId, Function<StravaCacheClient, T> clientCall) {
-        return super.invoke(userId, clientCall);
     }
 
     public void reset(String userName) {

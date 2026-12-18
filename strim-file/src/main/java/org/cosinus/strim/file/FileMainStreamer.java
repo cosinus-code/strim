@@ -27,6 +27,7 @@ import org.cosinus.swing.file.FileHandler;
 import org.cosinus.swing.file.api.DiskEvent;
 import org.cosinus.swing.file.api.DiskEventListener;
 import org.cosinus.swing.file.api.FileSystemRoot;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 
 import java.io.File;
@@ -50,9 +51,12 @@ public class FileMainStreamer extends MainStreamer<FileStreamer<?>> implements D
     private List<TranslatableName> detailNames;
 
     public FileMainStreamer(final FileHandler fileHandler,
+                            @Autowired(required = false)
                             final DiskMonitorController diskMonitorController) {
         this.fileHandler = fileHandler;
-        diskMonitorController.register(this);
+        if (diskMonitorController != null) {
+            diskMonitorController.register(this);
+        }
     }
 
     @Override

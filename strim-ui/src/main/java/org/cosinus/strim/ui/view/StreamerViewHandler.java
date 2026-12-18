@@ -25,6 +25,7 @@ import org.cosinus.swing.file.api.DiskEvent;
 import org.cosinus.swing.file.api.DiskEventListener;
 import org.cosinus.swing.preference.Preference;
 import org.cosinus.swing.preference.Preferences;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.util.*;
@@ -63,6 +64,7 @@ public class StreamerViewHandler implements DiskEventListener {
                                final Set<StreamerViewCreator> streamerViewCreators,
                                final GridViewCreator defaultStreamerViewCreator,
                                final ViewsMapProvider viewsMapProvider,
+                               @Autowired(required = false)
                                final DiskMonitorController diskMonitorController) {
         this.preferences = preferences;
         this.streamerViewCreatorsMap = streamerViewCreators
@@ -74,7 +76,9 @@ public class StreamerViewHandler implements DiskEventListener {
             .getViewsMap()
             .orElseGet(ViewsMap::new);
         this.preferredViewNames = new HashMap<>();
-        diskMonitorController.register(this);
+        if (diskMonitorController != null) {
+            diskMonitorController.register(this);
+        }
     }
 
     public PanelLocation getCurrentLocation() {
