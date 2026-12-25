@@ -5,9 +5,9 @@ Configuration:
       - name: log-pattern
         value: "[%-5level] %d{yyyy-MM-dd HH:mm:ss.SSS} [%t] %c{1} - %msg%n"
       - name: log-file
-        value: "${sys:user.home}/.${sys:app.name}/logs/application.log"
+        value: "${sys:user.home}/.@application.name@/logs/application.log"
       - name: log-file-name-pattern
-        value: "${sys:user.home}/.${sys:app.name}/logs/$${date:yyyy-MM}/application-%d{MM-dd-yyyy}-%i.log.gz"
+        value: "${sys:user.home}/.@application.name@/logs/$${date:yyyy-MM}/application-%d{MM-dd-yyyy}-%i.log.gz"
 
   appenders:
     Console:

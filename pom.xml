@@ -30,7 +30,7 @@
     <name>Strim Parent</name>
 
     <properties>
-        <spring-cloud.version>5.0.2</spring-cloud.version>
+        <spring-cloud.version>5.1.1</spring-cloud.version>
         <commons-net.version>3.13.0</commons-net.version>
         <smbj.version>0.15.0</smbj.version>
         <dcerpc.version>0.12.13</dcerpc.version>
