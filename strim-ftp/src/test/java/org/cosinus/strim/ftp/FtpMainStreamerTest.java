@@ -18,7 +18,7 @@
 
 package org.cosinus.strim.ftp;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import org.cosinus.strim.ftp.model.FtpConfiguration;
 import org.cosinus.strim.network.NetworkConfigurationProvider;
 import org.cosinus.strim.network.NetworkHost;
@@ -51,7 +51,7 @@ public class FtpMainStreamerTest {
         savedHosts.put("office", FtpConfiguration.host("office"));
 
         // the hosts of network.json, kept in memory
-        ftpMainStreamer = new FtpMainStreamer(new NetworkConfigurationProvider(new ObjectMapper(), Set.of()) {
+        ftpMainStreamer = new FtpMainStreamer(new NetworkConfigurationProvider(JsonMapper.builderWithJackson2Defaults().build(), Set.of()) {
             @Override
             protected Map<String, NetworkHost> readHosts() {
                 return savedHosts;

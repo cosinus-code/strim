@@ -17,7 +17,7 @@
 
 package org.cosinus.strim.samba.connection;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import org.cosinus.strim.network.NetworkConfigurationProvider;
 import org.cosinus.strim.network.NetworkHost;
 
@@ -36,7 +36,9 @@ public class TestNetworkConfigurationProvider extends NetworkConfigurationProvid
     private Map<String, NetworkHost> hosts = Map.of();
 
     public TestNetworkConfigurationProvider() {
-        super(new ObjectMapper(), Set.of());
+        super(JsonMapper
+            .builderWithJackson2Defaults()
+            .build(), Set.of());
     }
 
     /**

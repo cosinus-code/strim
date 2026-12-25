@@ -17,7 +17,7 @@
 
 package org.cosinus.strim.google.drive.model;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import org.cosinus.strim.api.error.StrimException;
 import org.cosinus.strim.google.drive.GoogleDriveComponent;
 import org.cosinus.swing.convert.JsonFileConverter;

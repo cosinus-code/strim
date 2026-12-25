@@ -17,7 +17,7 @@
 
 package org.cosinus.strim.api.remote;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import org.cosinus.swing.convert.JsonFileConverter;
 import org.cosinus.swing.resource.ResourceResolver;
 import org.cosinus.swing.resource.ResourceType;
@@ -33,14 +33,11 @@ import static org.cosinus.swing.resource.ResourceType.CONF;
 public abstract class JsonConnectionModelProvider<M>
     extends JsonFileConverter<M> implements ConnectionModelProvider<M> {
 
-    protected final ObjectMapper objectMapper;
-
     protected JsonConnectionModelProvider(final ObjectMapper objectMapper,
                                           final Class<M> connectionModelType,
                                           final Set<ResourceResolver> resourceResolvers) {
 
         super(objectMapper, connectionModelType, resourceResolvers);
-        this.objectMapper = objectMapper;
     }
 
     /**
@@ -52,7 +49,7 @@ public abstract class JsonConnectionModelProvider<M>
      *                  as its type id
      */
     public void registerHostType(Class<? extends M> hostClass) {
-        objectMapper.registerSubtypes(hostClass);
+        registerSubtypes(hostClass);
     }
 
     public Map<String, M> getConnectionModelsMap() {

@@ -18,7 +18,7 @@
 
 package org.cosinus.strim.network;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.cosinus.strim.api.remote.JsonConnectionModelProvider;

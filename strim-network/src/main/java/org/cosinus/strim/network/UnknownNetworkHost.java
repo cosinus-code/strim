@@ -20,11 +20,13 @@ package org.cosinus.strim.network;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
-import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
+
+import static com.fasterxml.jackson.annotation.JsonProperty.Access.WRITE_ONLY;
 
 /**
  * A host of a network type which is not registered (e.g. its module is missing or disabled),
@@ -62,8 +64,11 @@ public class UnknownNetworkHost implements NetworkHost {
         return fields;
     }
 
+    /**
+     * Not written by itself, as it is already one of the fields, but still accepted when reading them.
+     */
     @Override
-    @JsonIgnore
+    @JsonProperty(value = TYPE, access = WRITE_ONLY)
     public String type() {
         return text(TYPE);
     }

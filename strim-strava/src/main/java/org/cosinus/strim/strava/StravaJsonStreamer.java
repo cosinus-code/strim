@@ -17,7 +17,7 @@
 
 package org.cosinus.strim.strava;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import org.cosinus.strim.api.JsonStreamer;
 import org.springframework.beans.factory.annotation.Autowired;
 

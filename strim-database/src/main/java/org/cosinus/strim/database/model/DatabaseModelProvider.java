@@ -16,7 +16,7 @@
  */
 package org.cosinus.strim.database.model;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import org.cosinus.strim.api.remote.JsonConnectionModelProvider;
 import org.cosinus.swing.resource.ResourceResolver;
 import org.springframework.stereotype.Component;

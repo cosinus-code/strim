@@ -17,8 +17,9 @@
 
 package org.cosinus.strim.samba.model;
 
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import org.junit.Test;
 
 import java.io.IOException;
@@ -54,7 +55,9 @@ public class SambaConfigurationTest {
         }
         """;
 
-    private final ObjectMapper objectMapper = new ObjectMapper();
+    private final ObjectMapper objectMapper = JsonMapper
+        .builderWithJackson2Defaults()
+        .build();
 
     @Test
     public void testDefaultValues() {

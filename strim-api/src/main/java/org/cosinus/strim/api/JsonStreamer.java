@@ -17,10 +17,11 @@
 
 package org.cosinus.strim.api;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 
 import java.io.ByteArrayInputStream;
+import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.io.UncheckedIOException;
@@ -35,8 +36,8 @@ public interface JsonStreamer extends BinaryStreamer {
                 .writeValueAsBytes(getSource());
 
             return new ByteArrayInputStream(bytes);
-        } catch (JsonProcessingException ex) {
-            throw new UncheckedIOException(ex);
+        } catch (JacksonException ex) {
+            throw new UncheckedIOException(new IOException(ex));
         }
     }
 

@@ -18,7 +18,7 @@
 
 package org.cosinus.strim.ftp.connection;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import org.cosinus.strim.ftp.credentials.FtpCredentials;
 import org.cosinus.strim.ftp.model.FtpConfiguration;
 import org.cosinus.strim.network.NetworkConfigurationProvider;
@@ -68,7 +68,7 @@ public class FtpConnectionFactoryTest {
     @Before
     public void createFactory() {
         // the host configuration set by each test, instead of reading network.json
-        NetworkConfigurationProvider provider = new NetworkConfigurationProvider(new ObjectMapper(), Set.of()) {
+        NetworkConfigurationProvider provider = new NetworkConfigurationProvider(JsonMapper.builderWithJackson2Defaults().build(), Set.of()) {
             @Override
             public Map<String, NetworkHost> getConnectionModelsMap() {
                 return Map.of(HOST, hostConfiguration);

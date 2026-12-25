@@ -20,9 +20,10 @@ package org.cosinus.strim.network;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonTypeName;
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import org.junit.Before;
 import org.junit.Test;
 
@@ -39,7 +40,9 @@ import static org.junit.Assert.assertTrue;
 
 public class NetworkConfigurationProviderTest {
 
-    private final ObjectMapper objectMapper = new ObjectMapper();
+    private final ObjectMapper objectMapper = JsonMapper
+        .builderWithJackson2Defaults()
+        .build();
 
     private String networkJson;
 

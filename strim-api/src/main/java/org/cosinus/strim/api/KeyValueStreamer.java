@@ -17,7 +17,7 @@
 
 package org.cosinus.strim.api;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import org.apache.commons.lang3.tuple.Pair;
 import org.cosinus.strim.api.value.DateValue;
 import org.cosinus.strim.api.value.TextValue;
