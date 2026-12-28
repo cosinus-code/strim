@@ -1,0 +1,30 @@
+spring:
+  cloud:
+    openfeign:
+      client:
+        config:
+          strava:
+            url: https://www.strava.com
+  security:
+    oauth2:
+      client:
+        enabled: true
+        registration:
+          strava:
+            clientId: 248434
+            clientSecret: 4bf6532a57615d486db24f8a024090a80c390cc6
+            authorization-grant-type: authorization_code
+#            scope: profile:read_all,activity:read_all,activity:write
+            scope: "activity:read_all"
+            client-authentication-method: client_secret_post
+        provider:
+          strava:
+            authorization-uri: https://www.strava.com/oauth/authorize
+            token-uri: https://www.strava.com/oauth/token
+            user-info-uri: https://www.strava.com/api/v3/athlete
+        receiver:
+          strava:
+            host: localhost
+            port: 8889
+            storing-location: strava
+            file-name: authorizedClients
